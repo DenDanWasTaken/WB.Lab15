@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta charset="utf-8">
+  <meta name="author" content="Фільшин Едуард">
+  <meta name="description" content="Лабораторна робота №15 з веб-розробки. Виконана Фільшиним Едуардом.">
+  <meta name="keywords" content="веб-розробка, bootstrap, лабораторна робота, адаптивний дизайн, JavaScript">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Фільшин Едуард</title>
+  <link rel="icon" href="images/favicon.png" type="images/png">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+
+</head>
+
+<body>
+  <script>
+    "use strict";
+    let arr = [];
+    for (let i = 0; i < 20; i++) {
+      arr.push(Math.floor(Math.random() * 100));
+    }
+
+    document.write("Початковий масив: <br>" + arr.join("  "));
+
+    let maxIndex = 0;
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] > arr[maxIndex]) {
+        maxIndex = i;
+      }
+    }
+    document.write("<br>Максимальне значення масиву: " + arr[maxIndex]);
+
+    let secondLastIndex = arr.length - 2;
+    let temp = arr[maxIndex];
+    arr[maxIndex] = arr[secondLastIndex];
+    arr[secondLastIndex] = temp;
+
+    document.write("<br>Масив після заміни: <br>" + arr.join("  "));
+  </script>
+</body>
+
+</html>
