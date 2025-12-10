@@ -20,27 +20,12 @@
 <body>
   <script>
     "use strict";
-    document.write("Трикутні числа від 1 до 10: <br>");
-    let Treag = [];
-    for (let n = 1; n <= 10; n++) {
-      Treag.push(n * (n + 1) / 2);
-    }
-    document.write(Treag.join("  "));
-
-    document.write("<br>Квадратні числа від 1 до 10:");
-    let kvad = [];
-    for (let n = 1; n <= 10; n++) {
-      kvad.push(n * n);
-    }
-    document.write("<br>" + kvad.join("  "));
-
-    document.write("<br>Об'єднаний масив:");
-    let rez = Treag.concat(kvad);
-    document.write("<br>" + rez.join("  "));
-
-    document.write("<br>Відсортований об'єднаний масив у зворотному порядку:");
-    rez.reverse();
-    document.write("<br>" + rez.join("  "));
+    let str = "A,A,ABCCBCCBCCA,A,ABBBCCCA,A,A";
+    document.write("Початковий рядок: " + str + "<br>");
+    str = str.replace(/,A/g, ',');
+    document.write("Рядок після видалення ',A': " + str + "<br>");
+    let countBC = (str.match(/BC/g)).length;
+    document.write("Кількість входжень 'BC': " + countBC + "<br>");
   </script>
 </body>
 

@@ -20,27 +20,16 @@
 <body>
   <script>
     "use strict";
-    let arr = [];
-    for (let i = 0; i < 20; i++) {
-      arr.push(Math.floor(Math.random() * 100));
+    let str = "Визначити кількість слів, у яких літера 'і' зустрічається хоча б один раз. Поміняти місцями перше та друге слово";
+    document.write("Початковий рядок:<br>" + str + "<br>");
+    let words = str.split(" ");
+    let count = words.filter(val => val.includes('і')).length;
+    document.write("Кількість слів з літерою 'і': " + count + "<br>");
+    if (words.length >= 2) {
+      [words[0], words[1]] = [words[1], words[0]];
     }
-
-    document.write("Початковий масив: <br>" + arr.join("  "));
-
-    let maxIndex = 0;
-    for (let i = 0; i < arr.length; i++) {
-      if (arr[i] > arr[maxIndex]) {
-        maxIndex = i;
-      }
-    }
-    document.write("<br>Максимальне значення масиву: " + arr[maxIndex]);
-
-    let secondLastIndex = arr.length - 2;
-    let temp = arr[maxIndex];
-    arr[maxIndex] = arr[secondLastIndex];
-    arr[secondLastIndex] = temp;
-
-    document.write("<br>Масив після заміни: <br>" + arr.join("  "));
+    str = words.join(" ");
+    document.write("Рядок після заміни першого та другого слова: <br>" + str + "<br>");
   </script>
 </body>
 
