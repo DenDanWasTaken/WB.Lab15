@@ -22,11 +22,8 @@
     "use strict";
     let str = "Написати найпростішу програму шифрування. Програма кожну літеру замінює наступною за нею в алфавіті («я» переходить в «а»)."
     document.write("Початковий рядок:<br>" + str + "<br>");
-    let encryptedStr = str.replace(/[а-яА-ЯёЁ]/g, function(char) {
-      if (char === 'я') return 'а';
-      if (char === 'Я') return 'А';
-      if (char === 'ё') return 'ж';
-      if (char === 'Ё') return 'Ж';
+    let encryptedStr = str.replace(/[А-Я]/gi, function (char) {
+      if (char.toLowerCase() === 'я') return char === char.toLowerCase() ? 'а' : 'А';
       return String.fromCharCode(char.charCodeAt(0) + 1);
     });
     document.write("Зашифрований рядок:<br>" + encryptedStr + "<br>");

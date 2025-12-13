@@ -20,32 +20,30 @@
 <body>
   <script>
     "use strict";
-    let fruits = ['apple', 'pineapple', 'mango', 'melon', 'grape'];
-    let citrus = ['orange', 'lemon', 'lime'];
+    let str = "Написати програму, яка у кожному слові перемішує букви місцями крім першої та останньої букви слова."
+    document.write("Початковий рядок:<br>" + str + "<br>");
+    function shuffleMiddle(word) {
+      if (word.length <= 3) return word; // короткі слова не чіпаємо
 
-    document.write("Масив фруктів: <br>" + fruits.join("  "));
-    document.write("<br>Масив цитрусових: <br>" + citrus.join("  "));
-    
-    fruits = fruits.concat(citrus);
-    document.write("<br>Об'єднаний масив фруктів: <br>" + fruits.join("  "));
+      let middle = word.slice(1, -1).split('');
 
-    fruits.splice(fruits.indexOf('mango') + 1, 0, 'pear', 'cherry', 'plum', 'raspberry', 'strawberry');
-    document.write("<br>Масив після додавання нових фруктів після mango: <br>" + fruits.join("  "));
+      for (let i = middle.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [middle[i], middle[j]] = [middle[j], middle[i]];
+      }
 
-    fruits.pop();
-    fruits.pop();
-    fruits.pop();
+      return word[0] + middle.join('') + word[word.length - 1];
+    }
 
-    document.write("<br>Масив після видалення останніх трьох фруктів: <br>" + fruits.join("  "));
+    function mixWords(text) {
+      return text
+        .split(' ')
+        .map(shuffleMiddle)
+        .join(' ');
+    }
 
-    fruits.sort();
-    document.write("<br>Відсортований масив фруктів: <br>" + fruits.join("  "));
-
-    fruits.reverse();
-    document.write("<br>Масив фруктів у зворотному порядку: <br>" + fruits.join("  "));
-
-    fruits.sort((a, b) => a.length - b.length);
-    document.write("<br>Масив фруктів, відсортований за довжиною назви: <br>" + fruits.join("  "));
+    let mixedStr = mixWords(str);
+    document.write("Рядок після перемішування букв у словах:<br>" + mixedStr + "<br>");
   </script>
 </body>
 
